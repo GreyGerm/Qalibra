@@ -1,0 +1,21 @@
+# Python / Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Variables de entorno
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+
