@@ -20,7 +20,7 @@ class ConstraintInput(BaseModel):
         ..., min_length=1, description="Nombre del recurso o limite operativo"
     )
     coefficients: list[float] = Field(
-        ..., description="Consumo por cada variable en orden"
+        ..., min_length=1, description="Consumo por cada variable en orden"
     )
     operator: Literal["<=", ">=", "="]
     rhs: float = Field(..., description="Cantidad disponible o meta requerida")
@@ -30,9 +30,9 @@ class ConstraintInput(BaseModel):
 
 
 class OptimizationProblem(BaseModel):
-    objetive: Literal["max", "min"]
+    objective: Literal["max", "min"]
 
-    variables: list[VariableInput] = Field(..., min_length=1, max_length=3)
+    variables: list[VariableInput] = Field(..., min_length=1)
     constraints: list[ConstraintInput] = Field(..., min_length=1)
 
     @model_validator(mode="after")
